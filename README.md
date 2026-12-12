@@ -15,6 +15,8 @@ Turn English questions about npm dependencies into Neo4j Cypher using a fine-tun
 
 Open Swagger UI at [localhost:8086/docs](http://127.0.0.1:8086/docs) after starting the API.
 
+![Swagger UI showing POST /query, the natural-language request, and a live HTTP 200 response with the Cypher and a count of 5](docs/images/swagger-query.png)
+
 ## Architecture
 
 ```mermaid

@@ -54,24 +54,3 @@ curl -fsS http://127.0.0.1:8086/query -H 'Content-Type: application/json' \
 
 To enable `/generate`, follow the [adapter and llama.cpp setup](docs/SETUP.md#2-get-the-companion-adapter). The guide also covers the optional vLLM-Metal recipe. The live runtime check used **llama.cpp**. [Verification record](validation/REAL-RUNTIMES.md)
 
-## Benchmark
-
-Correct Neo4j result rows on the same 20 held-out npm dependency questions:
-
-| Query type | Starting adapter | 12 updates | Released 60-update adapter |
-| --- | ---: | ---: | ---: |
-| List | 8/10 | 7/10 | 10/10 |
-| Count | 0/10 | 3/10 | 3/10 |
-| **Total** | **8/20** | **10/20** | **13/20** |
-
-GPT-6.2 Sol scored 20/20 on the same sample. On a separate 12-question [Mind the Query](https://aclanthology.org/2025.emnlp-industry.133/) smoke test across two other graph schemas, the tuned and untuned 0.6B models both scored 0/12 and Sol scored 11/12. See the [training and evaluation guide](research/README.md) for the comparison and reproduction limits.
-
-## Tests and provenance
-
-| Item | Reference |
-| --- | --- |
-| Contract tests | `.venv/bin/python -m pip install -r requirements-test.txt && .venv/bin/python -m pytest -q` |
-| Live HTTP smoke test | `.venv/bin/python tests/smoke_http.py` after [full setup](docs/SETUP.md) |
-| Dependency snapshots | deps.dev generated dependency data, [CC BY 4.0](https://docs.deps.dev/api/v3/#data) |
-| Weights and final-stage data | [LoRA adapter](https://huggingface.co/Torquey247/qwen3-0.6b-npm-cypher-lora) and [train/validation dataset](https://huggingface.co/datasets/Torquey247/npm-dependency-text-to-cypher) |
-| Source license | This repository currently has no software license. |

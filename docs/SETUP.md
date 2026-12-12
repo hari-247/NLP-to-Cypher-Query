@@ -81,7 +81,7 @@ export CYPHER_FUSED_MLX="$PWD/models/qwen-cypher-fused"
 ./bin/run-vllm-metal
 ```
 
-Cloud MLX CPU verified that the exact pinned base and companion adapter fused and reloaded as a 4-bit Qwen checkpoint; see [the verification record](validation/REAL-RUNTIMES.md). The fusion path can change generation compared with Q4_K_M plus a live adapter; re-run execution evaluation when comparing model quality. See [Apple MLX-LM's fusion guidance](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md). The same API contract can also target another compatible local server with the compiled Qwen prompt; a new engine and checkpoint should be smoke-tested independently.
+Cloud MLX CPU verified that the exact pinned base and companion adapter fused and reloaded as a 4-bit Qwen checkpoint; see [the verification record](../validation/REAL-RUNTIMES.md). The fusion path can change generation compared with Q4_K_M plus a live adapter; re-run execution evaluation when comparing model quality. See [Apple MLX-LM's fusion guidance](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md). The same API contract can also target another compatible local server with the compiled Qwen prompt; a new engine and checkpoint should be smoke-tested independently.
 
 ### 4. API process and requests
 

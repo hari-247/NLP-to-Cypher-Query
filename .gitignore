@@ -1,0 +1,31 @@
+# Local Python/build products
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local configs, logs, and generated artifacts
+.env
+.env.*
+*.log
+.DS_Store
+data/
+models/
+*.gguf
+*.safetensors
+*.dump
+*.sqlite
+*.sqlite3
+validation/local-*
+
+# Generated research runs and model output
+research/runs/
+research/mlx/
+research/adapters*/
+research/*.jsonl
+research/*.parquet

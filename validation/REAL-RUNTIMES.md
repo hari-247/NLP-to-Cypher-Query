@@ -1,0 +1,9 @@
+# Verification record
+
+- Linux x86_64 loopback, FastAPI/Uvicorn, actual llama.cpp b13006, actual Qwen3-0.6B Q4_K_M with the 60-step LoRA, and Neo4j Community 5.26.0 in read-only mode.
+- In a live HTTP smoke test, the model preview returned a plausible distinct-dependency Chalk count query. This response was intentionally **not executed**. The separate bounded path returned five distinct dependencies in six hops and two in one hop for Chalk 4.1.2, and one in six hops for Debug 4.3.7. The bounded path's list result, limit, unknown release, out-of-range hops and unsupported free-form inputs were also checked.
+- The real llama.cpp /v1/completions endpoint separately verified the OpenAI-compatible transport. That is **not** a vLLM or SGLang runtime test.
+- Linux MLX CPU (MLX 0.32.5 / MLX-LM 0.32.2) merged the exact 60-step MLX adapter with the pinned 4-bit base and reloaded the fused checkpoint as a 4-bit Qwen3 model, with no remaining LoRA modules. Base model.safetensors SHA-256: 392e8d466d56100ada00eb82031fb854297fc9e389b7d303eba3af114e87bce2. No Apple Silicon, Metal speed or vLLM-Metal runtime was measured.
+- Manual live smoke: start all three services locally, then run `.venv/bin/python tests/smoke_http.py`. Set `SMOKE_EXPECTED_SOURCE=openai-compatible` if the app is configured to use that transport. The tests use these specific pinned demo snapshots, not an arbitrary Neo4j database.
+- Linux MLX CPU with `gguf==0.19.0` converted the released MLX adapter and sanitized public config to a GGUF LoRA byte-for-byte identical to the adapter used in the llama.cpp smoke. The SHA-256 is in `adapter-sha256.txt`.
+- 22 automated tests passed, including fixture hash checks, offline benchmark comparisons and API safety contracts. The standalone fixture downloader independently fetched and matched all three original deps.dev snapshots.

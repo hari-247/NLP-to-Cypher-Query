@@ -1,0 +1,2 @@
+da5f3feebc15a38068875ebf222b9e7379b70e114122d5b0415f8bea7f31f08a  models/cypher-scale5-adapter.gguf
+615d3b97cf67c4e78dac02eb29b5d244bc41f31746df476b2d901338c992d9fe  models/adapters-scale5/adapters.safetensors

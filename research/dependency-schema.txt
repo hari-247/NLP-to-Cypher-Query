@@ -1,0 +1,4 @@
+Node label Release
+Properties: id STRING, snapshot STRING, package STRING, version STRING, root BOOLEAN
+Relationship: (:Release)-[:DEPENDS_ON]->(:Release)
+Each snapshot identifies the dependency graph of one root release. All edges stay within their snapshot. A node with root=true is the root release.

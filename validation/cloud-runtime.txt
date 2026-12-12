@@ -1,0 +1,1 @@
+Linux x86_64, native localhost. Neo4j Community 5.26.0 in server.databases.default_to_read_only=true mode after fixture seed. llama.cpp 1.1.1-dev, build 13006, commit 0379ee269 (GNU 11.4.0). No external calls after model dependency setup. Cloud one-prompt timing is illustrative, not a performance benchmark.

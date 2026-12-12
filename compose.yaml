@@ -1,0 +1,16 @@
+services:
+  neo4j:
+    image: neo4j:5.26.0-community
+    ports:
+      - "127.0.0.1:17689:7687"
+    environment:
+      NEO4J_AUTH: "neo4j/${CYPHER_NEO_PASS:?Export CYPHER_NEO_PASS in this shell}"
+      NEO4J_server_databases_default__to__read__only: "${CYPHER_DEMO_READ_ONLY:-true}"
+      NEO4J_dbms_usage__report_enabled: "false"
+      NEO4J_server_memory_heap_initial__size: "128m"
+      NEO4J_server_memory_heap_max__size: "384m"
+      NEO4J_server_memory_pagecache_size: "96m"
+    volumes:
+      - cypher_demo:/data
+volumes:
+  cypher_demo:

@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+: "${CYPHER_NEO_PASS:?Export a fresh password for this local demo}"
+python="${PYTHON:-.venv/bin/python}"
+"$python" -m cypher_api.fetch_fixtures
+project=cypher-api-demo
+finish() {
+  CYPHER_DEMO_READ_ONLY=true docker compose -p "$project" up -d --force-recreate neo4j
+}
+wait_for_graph() {
+  "$python" - "$1" <<'PY'
+import sys
+import time
+from neo4j import GraphDatabase, Query, READ_ACCESS
+from neo4j.exceptions import DriverError, Neo4jError
+from cypher_api.app import Settings, ACCESS
+
+s = Settings.from_env()
+expected = sys.argv[1]
+with GraphDatabase.driver(s.neo_uri, auth=(s.neo_user, s.neo_pass),
+                          connection_timeout=2, max_transaction_retry_time=0) as driver:
+    for _ in range(75):
+        try:
+            with driver.session(database="system", default_access_mode=READ_ACCESS) as session:
+                found = session.run(Query(ACCESS, timeout=2)).single(strict=True)["access"]
+            if found == expected:
+                break
+        except (DriverError, Neo4jError):
+            pass
+        time.sleep(1)
+    else:
+        raise SystemExit(f"Demo Neo4j did not become {expected}. Check Docker logs.")
+PY
+}
+trap finish EXIT
+CYPHER_DEMO_READ_ONLY=false docker compose -p "$project" up -d neo4j
+wait_for_graph read-write
+"$python" -m cypher_api.seed --demo-db
+finish
+trap - EXIT
+wait_for_graph read-only
+echo "Demo graph seeded and confirmed read-only."

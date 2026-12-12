@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+exec "${PYTHON:-.venv/bin/python}" -m uvicorn cypher_api.app:app --host 127.0.0.1 --port "${CYPHER_API_PORT:-8086}" --no-proxy-headers --limit-concurrency 16

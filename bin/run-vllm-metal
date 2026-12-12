@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+if [[ "$(uname -s)" != Darwin || "$(uname -m)" != arm64 ]]; then
+  echo "Use this launcher on Apple Silicon. The vLLM-Metal plugin must already be installed." >&2
+  exit 1
+fi
+: "${CYPHER_FUSED_MLX:?Set CYPHER_FUSED_MLX to the local fused model directory}"
+[[ -f "$CYPHER_FUSED_MLX/config.json" ]] || { echo "Fused checkpoint directory is missing config.json" >&2; exit 1; }
+exec "${VLLM_SERVER:-vllm}" serve "$CYPHER_FUSED_MLX" --served-model-name "${CYPHER_INFERENCE_MODEL:-cypher-qwen}" --host 127.0.0.1 --port "${CYPHER_LLAMA_PORT:-18089}" --max-model-len 1024 --max-num-seqs 1

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+: "${CYPHER_GGUF:?Set CYPHER_GGUF to an absolute Qwen3-0.6B Q4_K_M GGUF path}"
+exec "${LLAMA_SERVER:-llama-server}" -m "$CYPHER_GGUF" --lora "$PWD/models/cypher-scale5-adapter.gguf" --host 127.0.0.1 --port "${CYPHER_LLAMA_PORT:-18089}" -c 1024 -np 1 --alias cypher-qwen

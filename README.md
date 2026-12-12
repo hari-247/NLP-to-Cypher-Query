@@ -48,7 +48,7 @@ curl -fsS http://127.0.0.1:8086/query -H 'Content-Type: application/json' \
   -d '{"operation":"count","snapshot":"chalk@4.1.2","max_hops":6}'
 ```
 
-### 2. Get the companion adapter
+### Enable model previews
 
 To enable `/generate`, follow the [adapter and llama.cpp setup](docs/SETUP.md#2-get-the-companion-adapter). The guide also covers the optional vLLM-Metal recipe. The live runtime check used **llama.cpp**. [Verification record](validation/REAL-RUNTIMES.md)
 
